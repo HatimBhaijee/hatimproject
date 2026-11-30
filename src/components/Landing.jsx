@@ -91,14 +91,13 @@ const SKILLS = [
    ========================================================== */
 function ProjectCard({ project, index }) {
   const color = COLORS[index % COLORS.length];
-
-  return (
-    <Link
-      to={project.path}
-      className="hb-card"
-      style={{ ...colorVars(color), "--i": index }}
-      data-reveal
-    >
+  const card = {
+    className: "hb-card",
+    style: { ...colorVars(color), "--i": index },
+    "data-reveal": true,
+  };
+  const inside = (
+    <>
       <span className="hb-card-icon">
         <Icon name={project.path} size={26} />
       </span>
@@ -108,6 +107,21 @@ function ProjectCard({ project, index }) {
         Open
         <Icon name="arrow" size={15} />
       </span>
+    </>
+  );
+
+  // A separate app (like Gesture Studio) opens as a normal link, not a page of this site
+  if (project.external) {
+    return (
+      <a href={project.path} {...card}>
+        {inside}
+      </a>
+    );
+  }
+
+  return (
+    <Link to={project.path} {...card}>
+      {inside}
     </Link>
   );
 }

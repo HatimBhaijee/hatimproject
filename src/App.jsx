@@ -169,6 +169,13 @@ const AI_PROJECTS = [
     name: "People vs Car",
     description: "Classifies a photo as a person, a car or unknown.",
   },
+  {
+    // A separate app on the same server, so it opens as a normal link (external: true)
+    path: "/gesture-studio/",
+    name: "Gesture Studio",
+    description: "Hand tracking: draw in the air, play air strings and turn book pages.",
+    external: true,
+  },
 ];
 
 // Shrinks a photo before upload (phone photos are several MB, the models only need 224px)
