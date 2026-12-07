@@ -97,8 +97,6 @@ const DELIVERY_TRAFFIC = ["Low", "Medium", "High", "Jam"];
 const DELIVERY_WEATHER = ["Clear", "Cloudy", "Fog", "Rain", "Heavy Rain"];
 const DELIVERY_VEHICLES = ["Motorcycle", "Scooter", "Car", "Bicycle"];
 
-
-
 // Projects shown on the landing page (path = the page address)
 const MANAGEMENT_PROJECTS = [
   {
@@ -173,7 +171,16 @@ const AI_PROJECTS = [
     // A separate app on the same server, so it opens as a normal link (external: true)
     path: "/gesture-studio/",
     name: "Gesture Studio",
-    description: "Hand tracking: draw in the air, play air strings and turn book pages.",
+    description:
+      "Hand tracking: draw in the air, play air strings and turn book pages.",
+    external: true,
+  },
+  {
+    // A separate app on the same server, so it opens as a normal link (external: true)
+    path: "/cctv-vision/",
+    name: "CCTV Vision",
+    description:
+      "Live camera analysis: people, posture, movement and faces, with a saved face gallery.",
     external: true,
   },
 ];
@@ -196,7 +203,10 @@ function shrinkImage(file, maxSize = 1024) {
       URL.revokeObjectURL(img.src);
 
       canvas.toBlob(
-        (blob) => (blob ? resolve(blob) : reject(new Error("Could not read this photo."))),
+        (blob) =>
+          blob
+            ? resolve(blob)
+            : reject(new Error("Could not read this photo.")),
         "image/jpeg",
         0.9,
       );
@@ -945,7 +955,7 @@ export default function App() {
     setCatDogLoading(true);
 
     try {
-            const photo = await shrinkImage(catDogFile);
+      const photo = await shrinkImage(catDogFile);
       const response = await axios.post(`${serverurl}/predict-catdog`, photo, {
         headers: { "Content-Type": "image/jpeg" },
       });
@@ -979,7 +989,7 @@ export default function App() {
     setPplCarLoading(true);
 
     try {
-            const photo = await shrinkImage(pplCarFile);
+      const photo = await shrinkImage(pplCarFile);
       const response = await axios.post(`${serverurl}/predict-pplcar`, photo, {
         headers: { "Content-Type": "image/jpeg" },
       });
@@ -1017,10 +1027,10 @@ export default function App() {
 
   return (
     <BrowserRouter>
-        <div id="name">
+      <div id="name">
         <PageHeader management={MANAGEMENT_PROJECTS} ai={AI_PROJECTS} />
         <Routes>
-                    {/* Landing page: profile and one card per project */}
+          {/* Landing page: profile and one card per project */}
           <Route
             path="/"
             element={
@@ -2803,7 +2813,7 @@ export default function App() {
 
           {/* Any unknown address goes back to the landing page */}
           <Route path="*" element={<Navigate to="/" replace />} />
-                </Routes>
+        </Routes>
         <ScrollTopButton />
       </div>
     </BrowserRouter>
